@@ -37,11 +37,6 @@ struct WatchConfigAppleWatchView: BaseView {
     @Environment(\.colorScheme) var colorScheme
     @Environment(AppState.self) var appState
 
-    private func onDelete(offsets: IndexSet) {
-        state.devices.remove(atOffsets: offsets)
-        state.deleteGarminDevice()
-    }
-
     private var previewState: ComplicationState {
         ComplicationState.sample(
             units: state.units.rawValue,
